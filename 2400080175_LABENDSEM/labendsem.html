@@ -1,0 +1,109 @@
+import React, { useState } from "react";
+
+// ----------------------
+// Custom Hook: useForm
+// ----------------------
+function useForm(initialValues, onSubmit) {
+  const [values, setValues] = useState(initialValues);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    console.log(`Input Changed: ${name} = ${value}`);
+    setValues({ ...values, [name]: value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Form Submitted:", values);
+    onSubmit(values);
+  };
+
+  return { values, handleChange, handleSubmit };
+}
+
+// ----------------------
+// Student Login Form
+// ----------------------
+export default function App() {
+  return (
+    <div className="flex flex-col gap-8 p-6">
+      <LoginForm />
+      <RegistrationForm />
+    </div>
+  );
+}
+
+function LoginForm() {
+  const { values, handleChange, handleSubmit } = useForm(
+    { email: "", password: "" },
+    (vals) => {
+      console.log("Login Successful", vals);
+    }
+  );
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4 p-4 border rounded-2xl shadow">
+      <h2 className="text-xl font-bold">Student Login</h2>
+      <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        value={values.email}
+        onChange={handleChange}
+        className="p-2 border rounded"
+      />
+      <input
+        type="password"
+        name="password"
+        placeholder="Password"
+        value={values.password}
+        onChange={handleChange}
+        className="p-2 border rounded"
+      />
+      <button className="p-2 bg-blue-500 text-white rounded">Login</button>
+    </form>
+  );
+}
+
+// ----------------------
+// Student Registration Form
+// ----------------------
+function RegistrationForm() {
+  const { values, handleChange, handleSubmit } = useForm(
+    { name: "", email: "", course: "" },
+    (vals) => {
+      console.log("Registration Successful", vals);
+    }
+  );
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4 p-4 border rounded-2xl shadow">
+      <h2 className="text-xl font-bold">Student Registration</h2>
+      <input
+        type="text"
+        name="name"
+        placeholder="Full Name"
+        value={values.name}
+        onChange={handleChange}
+        className="p-2 border rounded"
+      />
+      <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        value={values.email}
+        onChange={handleChange}
+        className="p-2 border rounded"
+      />
+      <input
+        type="text"
+        name="course"
+        placeholder="Course"
+        value={values.course}
+        onChange={handleChange}
+        className="p-2 border rounded"
+      />
+      <button className="p-2 bg-green-600 text-white rounded">Register</button>
+    </form>
+  );
+}
